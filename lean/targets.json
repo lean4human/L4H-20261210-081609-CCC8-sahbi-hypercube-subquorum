@@ -24,6 +24,30 @@
           "value": "取一个奇偶类并为其中每个顶点分配不同的颜色，可以使用 $2^{n-1}$ 种颜色。猜想要确定满足局部多数条件的部分染色能否使用更多颜色。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included and natural subtraction is exact on the stated range. Positive k and the onto condition exclude an empty colored support, while the weak inequality permits ties.",
+        "correspondence": {
+          "conclusion": "For every eligible n the maximal attainable number of colors equals 2^(n−1), with the vertex count 2^n used solely as the finite search bound.",
+          "correspondence": "The two filtered support counts add the center once and encode the displayed inequality after doubling. The Fin k labels preserve equality and the finite search includes every admissible count.",
+          "definitions": "Definition 2.2 on page 2 and the opening of section 6 on page 9 fix the partial onto coloring, the colored closed neighborhood, the extremal number and the distance-one cube edges.",
+          "hypotheses": "For each dimension at least two the admissible maps have a finite cube support and a positive color count. Every support vertex satisfies the weak majority rule and every label is used.",
+          "reviewer": "site-review-C6JCkjqX4nbcnmsygOnUxNP4U5Pxn7SReQHUXIe4fvQ",
+          "scope": "The registered target covers the full conjecture and its equivalent upper bound given Theorem 6.1. The distinct geometric complexity questions and sufficient matching statements have separate source coordinates.",
+          "source_statement": "Sahbi’s Conjecture 6.4, section 6.2 of arXiv:2609.25128v1, printed and PDF page 10, states the exact sub-quorum chromatic number of the Boolean cube for every integer n at least two."
+        },
+        "dependencies": "The frozen target uses Mathlib finite sets, surjectivity, natural powers and the greatest-index search. Theorem 6.1 supplies the source equivalence with the 2-independence formulation.",
+        "domains": "The dimension and color count are natural numbers, cube vertices are Fin n to Bool functions, supports are finite vertex subsets, and the color labels live in Fin k.",
+        "evidence": {
+          "audit_sha256": "69388c763c6c70063df291b1e05aa00ad15b3d9bc246b3fe3df2761581eccd79",
+          "owner_pull_request": 1,
+          "proposal_sha256": "516b17cdb56ed9935797fc735cb5ffe2b540c50cb97426d9ccf576ba324c81b2"
+        },
+        "nonvacuity": "Every cube contains an all-zero vertex which can be its own single color. Either independent parity class in the conjectured range certifies the known lower bound.",
+        "preparer": "site-publication-6dc832028f181959bfbd74727120a3da1d50a885",
+        "reviewer": "site-review-C6JCkjqX4nbcnmsygOnUxNP4U5Pxn7SReQHUXIe4fvQ",
+        "source_sha256": "af9d7fc4c9ff1ec9104d84bb810c85b9c2a527ef8603a6a31bf8694289ef2369",
+        "target_digest": "ece5820501b76e22a1455ad0d1b1f1e3a64fb3d2ab30b446c4ee0f8993971b12"
+      },
       "source": {
         "authors": [
           "Rafik Sahbi"
@@ -34,7 +58,7 @@
         "revision": "6dc832028f181959bfbd74727120a3da1d50a885",
         "sha256": "af9d7fc4c9ff1ec9104d84bb810c85b9c2a527ef8603a6a31bf8694289ef2369"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ece5820501b76e22a1455ad0d1b1f1e3a64fb3d2ab30b446c4ee0f8993971b12"
     }
   }
