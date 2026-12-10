@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$, the sub-quorum chromatic number of the $n$-dimensional Boolean hypercube satisfies",
+      "id": "dimension",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : Nat, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $Q_n$ are $\\{0,1\\}^n$, and two vertices are adjacent exactly when they differ in one coordinate.",
+      "id": "cube",
+      "lean_fragment": "def sahbiCubeAdj {n : Nat} (x y : Fin n -> Bool) : Prop :=\n  (Finset.univ.filter (fun i : Fin n => x i ≠ y i)).card = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 1$, a sub-quorum coloring uses a support $S\\subseteq V(Q_n)$ and a surjection $f\\colon S\\to\\{1,\\ldots,k\\}$.",
+      "id": "support-and-colors",
+      "lean_fragment": "def sahbiIsSubQuorumColoring {n k : Nat} (S : Finset (Fin n -> Bool))\n    (color : S -> Fin k) : Prop :=\n  0 < k ∧ Function.Surjective color",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N_{Q_n}[v]$ for the closed neighborhood of $v$. For every $v\\in S$, require\n$$\n2\\bigl|\\{u\\in N_{Q_n}[v]\\cap S:f(u)=f(v)\\}\\bigr|\n\\ge \\bigl|N_{Q_n}[v]\\cap S\\bigr|.\n$$\nBoth counts include $v$ once and count only colored vertices.",
+      "id": "weak-majority",
+      "lean_fragment": "    ∀ v : S,\n      (1 + (S.attach.filter fun w : S =>\n        sahbiCubeAdj v.1 w.1 ∧ color w = color v).card) * 2 ≥\n      1 + (S.attach.filter fun w : S => sahbiCubeAdj v.1 w.1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\psi_{\\mathrm{sq}}(Q_n)$ is the maximum number of colors attained by a sub-quorum coloring of $Q_n$, with the maximum taken over all colored supports.",
+      "id": "attainable-maximum",
+      "lean_fragment": "def sahbiSubQuorumAttainable (n k : Nat) : Prop :=\n  ∃ (S : Finset (Fin n -> Bool)) (color : S -> Fin k),\n    sahbiIsSubQuorumColoring S color\n\n/-- A surjective partial coloring uses at most as many colors as the cube has vertices. -/\nnoncomputable def sahbiSubQuorumChromaticNumber (n : Nat) : Nat :=\n  Nat.findGreatest (sahbiSubQuorumAttainable n) (2 ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\psi_{\\mathrm{sq}}(Q_n)=2^{n-1}.\n$$",
+      "id": "exact-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : Nat, 2 ≤ n → sahbiSubQuorumChromaticNumber n = 2 ^ (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6dc832028f181959bfbd74727120a3da1d50a885",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition asks for the exact maximum of admissible partial color counts on every Boolean cube of dimension at least two. Attainment and the matching upper bound are both reflected in its equality.",
+      "credit": "Rafik Sahbi posed Conjecture 6.4 in arXiv:2609.25128v1 and proved the dimension-free lower bound and the stated first dimensions in that version. The cited TrureTuring declaration gives a full positive Lean solution.",
+      "motivation": "An independent parity class already provides half as many colors as the cube has vertices. The extremal question is whether allowing arbitrary supports and repeated colors can raise that maximum.",
+      "statement": "For every integer $n\\ge 2$, the sub-quorum chromatic number of the $n$-dimensional Boolean hypercube satisfies\n$$\n\\psi_{\\mathrm{sq}}(Q_n)=2^{n-1}.\n$$\nHere $\\psi_{\\mathrm{sq}}(Q_n)$ is the maximum number of colors attained by a sub-quorum coloring of $Q_n$, with the maximum taken over all colored supports.",
+      "title": "Sahbi’s Conjecture 6.4 on the Sub-Quorum Chromatic Number of Hypercubes"
+    },
+    "zh": {
+      "contribution": "题目刻画每个维数至少为二的布尔超立方体上，满足局部弱多数条件的满射部分染色所能达到的精确最大颜色数。等式同时要求达到该值并排除更大的颜色数。",
+      "credit": "Rafik Sahbi 在 arXiv:2609.25128v1 提出猜想 6.4，给出一般下界并确证维数二至六的等式。所引 TrureTuring 声明给出了全维数范围的 Lean 证明。",
+      "motivation": "超立方体的一个奇偶类可以逐点使用不同颜色，达到顶点总数的一半。原题问允许任意染色支撑和重复颜色时，最大颜色数能否再增加。",
+      "statement": "对每个整数 $n\\ge 2$，$n$ 维布尔超立方体的次法定人数染色数满足\n$$\n\\psi_{\\mathrm{sq}}(Q_n)=2^{n-1}.\n$$\n这里 $\\psi_{\\mathrm{sq}}(Q_n)$ 是 $Q_n$ 的次法定人数染色可达到的最大颜色数，取最大值时遍历所有已染色顶点集。",
+      "title": "Sahbi 猜想 6.4：超立方体的次法定人数染色数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081609-CCC8-sahbi-hypercube-subquorum",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included and natural subtraction is exact on the stated range. Positive k and the onto condition exclude an empty colored support, while the weak inequality permits ties.",
+    "correspondence": {
+      "conclusion": "For every eligible n the maximal attainable number of colors equals 2^(n−1), with the vertex count 2^n used solely as the finite search bound.",
+      "correspondence": "The two filtered support counts add the center once and encode the displayed inequality after doubling. The Fin k labels preserve equality and the finite search includes every admissible count.",
+      "definitions": "Definition 2.2 on page 2 and the opening of section 6 on page 9 fix the partial onto coloring, the colored closed neighborhood, the extremal number and the distance-one cube edges.",
+      "hypotheses": "For each dimension at least two the admissible maps have a finite cube support and a positive color count. Every support vertex satisfies the weak majority rule and every label is used.",
+      "reviewer": "site-review-C6JCkjqX4nbcnmsygOnUxNP4U5Pxn7SReQHUXIe4fvQ",
+      "scope": "The registered target covers the full conjecture and its equivalent upper bound given Theorem 6.1. The distinct geometric complexity questions and sufficient matching statements have separate source coordinates.",
+      "source_statement": "Sahbi’s Conjecture 6.4, section 6.2 of arXiv:2609.25128v1, printed and PDF page 10, states the exact sub-quorum chromatic number of the Boolean cube for every integer n at least two."
+    },
+    "dependencies": "The frozen target uses Mathlib finite sets, surjectivity, natural powers and the greatest-index search. Theorem 6.1 supplies the source equivalence with the 2-independence formulation.",
+    "domains": "The dimension and color count are natural numbers, cube vertices are Fin n to Bool functions, supports are finite vertex subsets, and the color labels live in Fin k.",
+    "nonvacuity": "Every cube contains an all-zero vertex which can be its own single color. Either independent parity class in the conjectured range certifies the known lower bound.",
+    "preparer": "site-publication-6dc832028f181959bfbd74727120a3da1d50a885",
+    "reviewer": "site-review-C6JCkjqX4nbcnmsygOnUxNP4U5Pxn7SReQHUXIe4fvQ",
+    "source_sha256": "af9d7fc4c9ff1ec9104d84bb810c85b9c2a527ef8603a6a31bf8694289ef2369",
+    "target_digest": "ece5820501b76e22a1455ad0d1b1f1e3a64fb3d2ab30b446c4ee0f8993971b12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafik Sahbi"
+    ],
+    "locator": "arXiv:2609.25128v1, §6.2, Conjecture 6.4, printed and PDF p. 10.",
+    "path": "README.md",
+    "prior_credit": "Rafik Sahbi posed Conjecture 6.4. Theorem 6.1 of the same version gives the general lower bound, and Theorem 6.3 establishes equality in dimensions 2 through 6. The cited TrureTuring declaration proves the full equality for every dimension at least two.",
+    "revision": "6dc832028f181959bfbd74727120a3da1d50a885",
+    "sha256": "af9d7fc4c9ff1ec9104d84bb810c85b9c2a527ef8603a6a31bf8694289ef2369"
+  },
+  "source_digest": "af9d7fc4c9ff1ec9104d84bb810c85b9c2a527ef8603a6a31bf8694289ef2369",
+  "sources": {
+    "README.md": {
+      "sha256": "af9d7fc4c9ff1ec9104d84bb810c85b9c2a527ef8603a6a31bf8694289ef2369"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\n/-- Two Boolean vertices are adjacent when they differ in exactly one coordinate. -/\ndef sahbiCubeAdj {n : Nat} (x y : Fin n -> Bool) : Prop :=\n  (Finset.univ.filter (fun i : Fin n => x i ≠ y i)).card = 1\n\n/-- Only colored neighbors contribute to the counts, and each count includes the center. -/\ndef sahbiIsSubQuorumColoring {n k : Nat} (S : Finset (Fin n -> Bool))\n    (color : S -> Fin k) : Prop :=\n  0 < k ∧ Function.Surjective color ∧\n    ∀ v : S,\n      (1 + (S.attach.filter fun w : S =>\n        sahbiCubeAdj v.1 w.1 ∧ color w = color v).card) * 2 ≥\n      1 + (S.attach.filter fun w : S => sahbiCubeAdj v.1 w.1).card\n\ndef sahbiSubQuorumAttainable (n k : Nat) : Prop :=\n  ∃ (S : Finset (Fin n -> Bool)) (color : S -> Fin k),\n    sahbiIsSubQuorumColoring S color\n\n/-- A surjective partial coloring uses at most as many colors as the cube has vertices. -/\nnoncomputable def sahbiSubQuorumChromaticNumber (n : Nat) : Nat :=\n  Nat.findGreatest (sahbiSubQuorumAttainable n) (2 ^ n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 2 ≤ n → sahbiSubQuorumChromaticNumber n = 2 ^ (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "ece5820501b76e22a1455ad0d1b1f1e3a64fb3d2ab30b446c4ee0f8993971b12"
+  },
+  "target_id": "proposition"
+}

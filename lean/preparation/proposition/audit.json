@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included alongside all larger dimensions. Dimension one has an edge whose endpoints can use two distinct colors and falls outside the claim.",
+      "clause": "dimension",
+      "conclusion": "Every eligible dimension is subject to the same exact equality of natural numbers for the full cube.",
+      "definitions": "A Boolean cube dimension is a coordinate count, so the eligible integers and their natural number representatives are in bijection.",
+      "dependencies": "Conjecture 6.4 on page 10 fixes the domain. Theorem 6.3 confirms the boundary and several subsequent dimensions in the source.",
+      "hypotheses": "The sole dimension hypothesis is the inclusive lower bound two. The target introduces no parity or upper restriction on the dimension.",
+      "nonvacuity": "The natural number two meets the hypothesis, and the cube domain exists with four Boolean vertices in that first case.",
+      "quantifiers": "The source ranges over every integer dimension at least two, and Lean universally quantifies over precisely those values in Nat.",
+      "scope_and_credit": "Sahbi states the unrestricted dimension quantifier. The paper attributes equality through dimension six to its exact arguments and finite certificates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex has zero differing coordinates from itself. This keeps the subsequent explicit center term separate from the open-neighbor counts.",
+      "clause": "cube",
+      "conclusion": "The number of differing coordinates equals one exactly when the source graph has an edge between the vertices.",
+      "definitions": "Functions from Fin n to Bool identify with binary strings of length n. The filtered Finset is their set of differing coordinates.",
+      "dependencies": "The opening paragraph of section 6 on page 9 defines the full Boolean hypercube on the binary strings of length n.",
+      "hypotheses": "Adjacency requires exactly one differing coordinate. Hamming distance one is symmetric and is irreflexive for every vertex.",
+      "nonvacuity": "For each allowed n the all-zero vertex and a vertex obtained by flipping its first coordinate are genuine adjacent vertices.",
+      "quantifiers": "For each dimension the adjacency rule applies to every pair of Boolean vertices, with the same finite coordinate set for both vertices.",
+      "scope_and_credit": "The vertex set and edge relation are those of Sahbi’s full Boolean hypercube. The later set of colored vertices varies inside this host.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Full supports are allowed. The empty support cannot map onto Fin k for positive k, so it contributes no admissible color count.",
+      "clause": "support-and-colors",
+      "conclusion": "The function on the subtype of S models the partial coloring exactly on its domain and leaves every other host vertex uncolored.",
+      "definitions": "Every subset of the finite cube can be represented as a Finset. Relabel each source color i in {1,…,k} as i minus one in Fin k.",
+      "dependencies": "Definition 2.2 on page 2 supplies the onto partial map and identifies S with its domain. Relabeling leaves color comparisons invariant.",
+      "hypotheses": "The positivity requirement makes the color set nonempty, and surjectivity requires every one of the k colors to occur on the chosen support.",
+      "nonvacuity": "A singleton support with one color is onto and its colored closed neighborhood consists only of the center.",
+      "quantifiers": "Admissibility is defined for any finite support of cube vertices and any map from that support to a finite color set.",
+      "scope_and_credit": "Sahbi uses the sub-quorum coloring parameter introduced by Hedetniemi, Hedetniemi, Laskar and Mulder. This target uses its partial-map formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated colored vertex gives two at least one. One differently colored neighbor with zero same-colored neighbors gives equality, so ties are allowed.",
+      "clause": "weak-majority",
+      "conclusion": "Multiplying the source half-neighborhood threshold by two yields twice the same-color count at least the total colored closed-neighborhood count.",
+      "definitions": "The right filter counts all colored open neighbors, and the left filter counts those with the center color. The explicit ones add the center to both.",
+      "dependencies": "Definition 2.2 gives the closed-neighborhood fraction on page 2. Lemma 2.3 there explicitly uses twice the same-color count including the center.",
+      "hypotheses": "Working with S.attach restricts both filters to colored vertices. Cube irreflexivity keeps the center out of the two open-neighbor filters.",
+      "nonvacuity": "A singleton support satisfies the inequality. Taking one parity class with different colors also satisfies it because cube edges cross parity classes.",
+      "quantifiers": "The inequality is tested at every element of the chosen support S, including isolated colored vertices and vertices of any represented color.",
+      "scope_and_credit": "The article’s sub-quorum rule applies to each colored vertex in its induced support. The same rule governs the source conjecture and the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is excluded by the positivity requirement. The endpoint 2^n is included, so a coloring attaining the full cube cardinality would be detected.",
+      "clause": "attainable-maximum",
+      "conclusion": "The result of the bounded search is the maximum number of colors realized by an admissible coloring over all supports.",
+      "definitions": "The Lean attainability predicate requires an admissible coloring, and Nat.findGreatest takes its largest true index up to the cube cardinality.",
+      "dependencies": "Definition 2.2 and equation (1) identify the parameter with the maximum over induced supports. The finite cube has exactly 2^n Boolean strings.",
+      "hypotheses": "A surjective color map yields k at most the size of S, which is at most 2^n. The search bound therefore includes every possible color count.",
+      "nonvacuity": "For every natural dimension a singleton of the cube has a valid one-color assignment, so there is a positive witness below the inclusive search bound.",
+      "quantifiers": "Attainability is existential in a support and its coloring for each candidate k. The maximum ranges over all such candidates for each fixed n.",
+      "scope_and_credit": "The maximum designates Sahbi’s sub-quorum coloring number. The linked TrureTuring definition at lines 353–359 uses the same bounded maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension two the asserted value is two. The paper proves equality for dimensions two through six and states the same equality uniformly in n.",
+      "clause": "exact-equality",
+      "conclusion": "The target is the exact equality, combining attainment of 2^(n−1) colors with exclusion of every admissible larger color count.",
+      "definitions": "The left term is the sub-quorum chromatic maximum, and the right term is two to the power n minus one in the exponent.",
+      "dependencies": "The source equates the conjecture to its three-term form using the established value of the 2-independence number in Theorem 6.1.",
+      "hypotheses": "The bound n at least two ensures that natural subtraction in the exponent agrees with ordinary integer subtraction.",
+      "nonvacuity": "An independent parity class of size 2^(n−1) yields that many colors, as in Theorem 6.1. The nonempty maximum therefore has the required lower bound.",
+      "quantifiers": "The equality holds for every natural dimension n satisfying 2 ≤ n, with a maximum computed anew over all supports for each such n.",
+      "scope_and_credit": "Rafik Sahbi posed Conjecture 6.4. The cited TrureTuring declaration supplies the exact positive proof for the full range of the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "516b17cdb56ed9935797fc735cb5ffe2b540c50cb97426d9ccf576ba324c81b2",
+  "repository": "lean4human/L4H-20261210-081609-CCC8-sahbi-hypercube-subquorum",
+  "reviewer_operation": "site-review-C6JCkjqX4nbcnmsygOnUxNP4U5Pxn7SReQHUXIe4fvQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen README with Sahbi’s Conjecture 6.4 on page 10, Definition 2.2 and Lemma 2.3 on page 2, and the cube definition and Theorem 6.1 on page 9. The anchored clauses preserve the full dimension range, distance-one graph, onto partial coloring, both colored closed-neighborhood counts, bounded attained maximum and exact equality. Theorem 6.1 proves the value of the 2-independence number and the general lower bound, so the paper’s three-term form and remaining upper bound are equivalent to the registered proposition. Theorem 6.3 settles dimensions two through six in the source. The auxiliary optimization and Hall strengthening on page 11 are sufficient routes with their own feasible-pair quantifier.",
+  "source_digest": "af9d7fc4c9ff1ec9104d84bb810c85b9c2a527ef8603a6a31bf8694289ef2369",
+  "target_id": "proposition"
+}
