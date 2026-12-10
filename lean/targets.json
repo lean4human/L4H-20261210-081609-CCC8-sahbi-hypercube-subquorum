@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081609-CCC8-sahbi-hypercube-subquorum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$, the sub-quorum chromatic number of the $n$-dimensional Boolean hypercube satisfies\n$$\n\\psi_{\\mathrm{sq}}(Q_n)=2^{n-1}.\n$$\nHere $\\psi_{\\mathrm{sq}}(Q_n)$ is the maximum number of colors attained by a sub-quorum coloring of $Q_n$, with the maximum taken over all colored supports.",
+          "title": "Sahbi’s Conjecture 6.4 on the Sub-Quorum Chromatic Number of Hypercubes",
+          "value": "The parity classes give a coloring with $2^{n-1}$ colors. The conjecture determines whether any partial coloring obeying the local majority condition can use more colors."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，$n$ 维布尔超立方体的次法定人数染色数满足\n$$\n\\psi_{\\mathrm{sq}}(Q_n)=2^{n-1}.\n$$\n这里 $\\psi_{\\mathrm{sq}}(Q_n)$ 是 $Q_n$ 的次法定人数染色可达到的最大颜色数，取最大值时遍历所有已染色顶点集。",
+          "title": "Sahbi 猜想 6.4：超立方体的次法定人数染色数",
+          "value": "取一个奇偶类并为其中每个顶点分配不同的颜色，可以使用 $2^{n-1}$ 种颜色。猜想要确定满足局部多数条件的部分染色能否使用更多颜色。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafik Sahbi"
+        ],
+        "locator": "arXiv:2609.25128v1, §6.2, Conjecture 6.4, printed and PDF p. 10.",
+        "path": "README.md",
+        "prior_credit": "Rafik Sahbi posed Conjecture 6.4. Theorem 6.1 of the same version gives the general lower bound, and Theorem 6.3 establishes equality in dimensions 2 through 6. The cited TrureTuring declaration proves the full equality for every dimension at least two.",
+        "revision": "6dc832028f181959bfbd74727120a3da1d50a885",
+        "sha256": "af9d7fc4c9ff1ec9104d84bb810c85b9c2a527ef8603a6a31bf8694289ef2369"
+      },
+      "state": "preparing",
+      "target_digest": "ece5820501b76e22a1455ad0d1b1f1e3a64fb3d2ab30b446c4ee0f8993971b12"
+    }
+  }
 }
